@@ -1,0 +1,31 @@
+{
+  "domain_id": "cultivation_xianxia",
+  "domain_version": "2.0.0",
+  "allowed_vocabulary": [
+    "cultivator",
+    "mortal",
+    "sect",
+    "clan",
+    "lineage",
+    "technique",
+    "realm interpretation",
+    "spiritual resource",
+    "dao",
+    "inheritance"
+  ],
+  "forbidden_vocabulary": [
+    "pick-ban",
+    "draft phase",
+    "champion pool",
+    "esports patch",
+    "blue side",
+    "red side"
+  ],
+  "actor_types": ["mortal", "cultivator", "nonhuman cultivator", "institutional actor"],
+  "organization_types": ["sect", "clan", "state", "school", "guild", "merchant network", "heterodox order"],
+  "mechanic_families": ["cultivation", "breakthrough", "technique", "encounter", "economy", "governance", "succession", "knowledge"],
+  "time_model": {"units": ["day", "season", "year", "decade", "generation"], "supports_long_skips": true},
+  "core_loops": ["live_and_survive", "cultivate_and_research", "participate_in_society", "leave_history"],
+  "secondary_domains": [],
+  "crossover_policy": "forbidden"
+}

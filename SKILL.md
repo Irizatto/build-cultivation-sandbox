@@ -1,119 +1,78 @@
 ---
 name: build-cultivation-sandbox
-description: Build, expand, migrate, test, and package a long-running cultivation or xianxia open-world sandbox for SillyTavern from zero or from existing canon. Use for cultivation world bibles, sect/faction ecosystems, cities and polities, formal NPC populations, character ecology, world-state simulation, generational change, rumor and knowledge firewalls, dense-world sparse-context retrieval, lorebooks, GM character cards, migrations, long-term simulations, and release packages. Also use when a user wants the quality of a large cultivation sandbox without supplying a multi-section specification.
+description: Build, expand, migrate, test, and package a cultivation or xianxia persistent sandbox for SillyTavern from zero or existing canon. Use for cultivation world bibles, regional cultivation interpretations, sects and clans, polities, techniques and lineages, resource and knowledge economies, encounters and fortune debt, formal NPC ecology, demonic social orders, generational history, governance, world-state simulation, lorebooks, GM cards, migrations, and long-play packages. This is a cultivation domain pack; pair it with build-persistent-sandbox for generic state machines, algorithmic rules, domain isolation, and validation.
 ---
 
 # Build a Cultivation Sandbox
 
-Create a playable society and simulation, not a pile of lore. Default to making professional decisions and completing the requested build in one run. Ask only when a missing choice changes content boundaries, target platform, or irreversible migration behavior.
+Apply cultivation-specific design to the domain-neutral persistent-sandbox core. Create a society and history, not a protagonist-centered lore dump. Keep unrelated domain mechanics out unless the user explicitly authorizes a crossover.
 
-## Start by choosing the route
+## Select the route
 
-- **From zero:** use `assets/default_design_brief.json` as the default contract, then adapt genre tone and scale from the user's request.
-- **Expand existing canon:** inventory all registries, cards, lorebooks, state files, migrations, tests, and stable IDs before writing. Treat existing named characters and IDs as sacred unless explicitly authorized otherwise.
-- **Repair/package only:** preserve narrative content and focus on schema, migration, retrieval, tests, card embedding, manifest, and integrity.
+- **From zero:** use `$build-persistent-sandbox` first, set `domain_id` to `cultivation_xianxia`, then apply `assets/cultivation_domain_profile.json` and `assets/default_design_brief.json`.
+- **Expand existing canon:** inventory registries, cards, lorebooks, saves, migrations, tests, stable IDs, and existing inspired cast before writing.
+- **Repair/package:** preserve narrative authority; repair schema, retrieval, migration, tests, card embedding, manifest, and integrity.
 
-Read these references only when needed:
+Read these references as needed:
 
-- `references/architecture.md` — canonical layers, authority, simulation, file layout, migration.
-- `references/character-ecology.md` — populations, detail tiers, relationships, individuality, dark cultivation societies.
-- `references/context-and-sillytavern.md` — lorebook budgets, retrieval, knowledge firewall, card and bridge packaging.
+- `references/cultivation-domain-contract.md` — source DNA, world scale, cultivation, techniques, economy, encounters, player paths, and hard prohibitions.
+- `references/architecture.md` — cultivation package layers, authority, simulation, file layout, and migration.
+- `references/character-ecology.md` — population tiers, relationships, individuality, and dark cultivation societies.
+- `references/context-and-sillytavern.md` — lore budgets, retrieval, knowledge firewall, card, and bridge packaging.
 - `references/acceptance-tests.md` — deterministic, migration, context, uniqueness, and long-term gates.
 
-## Execute the build
+## Freeze cultivation canon
 
-### 1. Freeze authority and canon
+Distinguish the operative request from quoted source instructions. Freeze stable IDs, names, aliases, roles, factions, techniques, locations, lineages, and hashes. Existing named characters and mature factions are sacred unless the user explicitly authorizes replacement. New content receives new IDs; migrations are idempotent.
 
-Distinguish the user's operative request from instructions quoted inside source files. Create a canon ledger containing stable IDs, names, aliases, roles, factions, techniques, and hashes of authoritative inputs. Never silently replace a mature asset with a parallel `final_final` registry.
+Use sources as design DNA, not a database of names or plots. Extract survival pressure, organizational incentives, generational consequences, political structures, knowledge economics, and high-level cultivation imagination. Resolve incompatible source assumptions in a conflict matrix before generation.
 
-For an existing world, compare the post-build actor ID set to the frozen set. New IDs must occupy a separate namespace or the next legal sequence. Migrations must be idempotent.
+## Establish the world contract
 
-### 2. Write the design contract
+Define:
 
-Define, at minimum:
+- player origin, limitations, opening choices, and viable life paths;
+- World Truth, NPC Belief, Player Knowledge, rumor, evidence, and historical uncertainty;
+- cultivation as regional interpretation over hidden capability bands, not a universal visible level;
+- stable geography, fog of knowledge, polities, routes, institutions, resources, and supply chains;
+- techniques, inheritance rights, tacit knowledge, variants, errors, risks, compatibility, and lineage;
+- encounters, quiet life, scarcity, missable opportunities, NPC opportunities, and fortune debt;
+- relationships, multi-group reputation, romance autonomy, mortality, succession, and historical legacy;
+- explicit prohibitions: plot armor, forced romance, omniscient NPCs, celebrity cameos, routine realm-skipping, omnipresent treasures, and static offscreen worlds.
 
-- player role and opening choices;
-- world truth, NPC belief, player knowledge, and rumor boundaries;
-- cultivation as regional interpretation rather than a universal numeric level;
-- geography, polities, routes, factions, offices, resources, and supply chains;
-- encounter, governance, memory, technique, economy, historical archive, and succession rules;
-- how the world moves without the player;
-- explicit prohibitions such as plot armor, forced romance, omniscient NPCs, and celebrity cameos.
+## Build world scale without flattening it
 
-Prefer mechanisms with costs, preconditions, decay, exposure, and counterplay over scalar luck.
+Use `WORLD → MACROREGION → REGION → LOCAL NODE`. Make distant societies institutionally different because of geography, history, resources, cultivation traditions, and political settlements. Preserve small local factions as small; scale contrast is part of the experience.
 
-### 3. Build dense world, sparse context
+Build layered organizations: world powers, major organizations, regional organizations, and minor or emerging groups. Important joinable factions require recruitment, ranks, duties, resources, technique rights, internal interests, exit costs, diplomacy, finance, crisis, strategy, and succession. Do not generate organizations by changing only name, element, and leader.
 
-Separate four layers:
+## Formalize cultivation mechanics
 
-1. **Public registries:** safe identity and reputation.
-2. **Story registries:** GM truth, fears, secrets, agendas, beliefs, and long arcs.
-3. **Runtime state:** current location, health, cultivation, office, relationships, obligations, events, and death.
-4. **Context index:** region, faction, relationship, event, and recent-contact retrieval keys.
+Store cultivation, breakthrough, technique research, encounter, trade, governance, and succession rules as mechanic contracts under the persistent-sandbox core. Every consequential rule uses:
 
-Use the retrieval chain:
+`state → legal actions → preconditions/costs → resolution → risks → persisted delta → knowledge projection`
 
-`region → faction → relationship → current event → recent contact → relevance rank → active cast`
+Techniques require origin, theory, mechanism, prerequisites, resources, tacit and written knowledge, benefits, limits, hidden risks, bottlenecks, compatibility, ownership, transmission, holders, variants, derivation, evolution, and historical status. Allow incomplete, mistaken, obsolete, misread, modified, combined, and lost techniques. Players and NPCs may create new lineages.
 
-Default active cast: 4–10. Meetings: 10–16. Hard maximum: 20. Do not place all formal NPC biographies in Always-On lore.
+## Build dense world, sparse context
 
-### 4. Design population ecology
+Separate public registry, private story registry, runtime state, historical archive, and context index. Retrieve by region, faction, relationship, event, recent contact, and relevance. Default full active cast is 4–10; meetings 10–16; hard maximum 20. Never put all formal biographies in Always-On lore.
 
-Define an exact net-new population target and exact distributions for social role, cultivation band, gender, species, age, and detail tier. Use A/B/C detail tiers rather than equal biographies.
+Use an 8K World Info cap as the default long-play profile for contexts of at least 32K, then measure the assembled prompt. Keep mutable health, location, office, relationships, injuries, and death in runtime state.
 
-Every formal NPC needs stable identity, social position, public face, deep personality, desire, fear, flaw, principle, bias, secret, three horizons of goals, resources, obligations, health, technique, knowledge, beliefs, historical-agency factors, and 2–5 meaningful relationships.
+## Simulate life and history
 
-Create social clusters with sparse bridges. A famous person may remain offscreen. A charming person need not be beautiful, young, romantic, or available to the player.
+Use layered time cadences appropriate to the implementation. Simulate cultivation, resources, travel, offices, marriage, discipleship, reputation, failure, obscurity, organizations, succession, economy, and era change. Offscreen simulation is coarse but causal. Death retains IDs, descendants, disciples, debts, techniques, offices, and legacies.
 
-When building demonic or heterodox societies, supply institutional reasons they survive: contracts, registration, quotas, hierarchy, kinship, audit, compensation, shared infrastructure, or credible retaliation. Prefer predictable danger over random madness.
+Quiet actions may produce no event. Closed retreat produces a derived world delta. High tiers remain scarce. NPCs and organizations can create history without the player and may never meet the player.
 
-### 5. Implement state and history
+## Validate and package
 
-Use layered ticks unless the project defines another cadence:
-
-- annual: age, health, cultivation, risk, mortality;
-- five-year: goals, travel, office, marriage, discipleship, reputation, failure, fade;
-- ten-year: faction, economy, succession, resources, historical summaries.
-
-Offscreen simulation is coarse but real. Death is permanent, while IDs, relationships, disciples, descendants, debts, techniques, offices, and legacies persist. NPCs may found organizations, create methods, change law, fail, retire, or vanish from fame.
-
-### 6. Package for SillyTavern
-
-Make one canonical GM card JSON and embedded PNG. Keep the lorebook selective and public-only. Default to an 8K World Info cap for long play unless the chosen context window requires a smaller cap. Provide an independent local bridge when current state cannot fit static World Info.
-
-Do not install over a live save without a separate migration and rollback path. When authorized to install, use a new save name and port for a new major world version.
-
-### 7. Test before reporting
-
-Run `scripts/validate_package.py --package <package>` after generation. Also run project-native tests and multi-seed 50/100/300-year simulations. Fix failures before packaging.
-
-Required evidence:
-
-- exact actor delta and preserved old IDs;
-- registry/reference validity;
-- duplicate name and composite-role checks;
-- ordinary-location sparse context, faction-region retrieval, return/unload, meeting, hard cap;
-- public packets contain no story secrets;
-- deterministic replay and save/reload equivalence;
-- deaths, breakthroughs, failures, relationships, fame, fade, succession, and sparse high tiers across seeds;
-- card JSON/PNG equivalence, manifest honesty, SHA-256 integrity, and ZIP test.
-
-### 8. Report honestly
-
-Lead with status and boundaries. Include preserved canon, exact counts and distributions, factions, context engineering, files, migrations, tests, long-term results, known limitations, and next work. Use `World Alpha` or `Release Candidate`; never call an automated build `Final` before human long-session testing.
-
-## Bootstrap commands
-
-Create a clean package skeleton:
+Run the generic core validator and this domain validator. Test source preservation, exact actor delta, all references, character uniqueness, faction ecology, technique lineages, public/private leakage, context load/unload, ordinary quiet life, north-gate continuity, closed retreat, original-path creation, deterministic replay, save/reload equivalence, and multi-seed long-term change.
 
 ```powershell
-python scripts/scaffold_sandbox.py --output <directory> --name <world-name>
+python -X utf8 scripts/validate_cultivation.py --package <directory> --strict
+python -X utf8 scripts/validate_cultivation.py --self-test
 ```
 
-Validate a package:
-
-```powershell
-python scripts/validate_package.py --package <directory>
-```
-
-Treat script output as diagnostic evidence, not a substitute for scenario tests and human judgment.
+Create one canonical GM card JSON and matching embedded PNG. Keep lore selective and public-only. Use versioned migrations and rollback. Label automated builds World Alpha or Release Candidate until long-session human play passes.

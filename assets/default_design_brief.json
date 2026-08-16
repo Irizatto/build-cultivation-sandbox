@@ -1,5 +1,9 @@
 {
   "project_type": "cultivation_open_world_sandbox",
+  "domain_id": "cultivation_xianxia",
+  "domain_profile": "assets/cultivation_domain_profile.json",
+  "secondary_domains": [],
+  "crossover_policy": "forbidden",
   "release_label": "World Alpha",
   "core_principles": [
     "dense world, sparse context",
@@ -28,5 +32,13 @@
     "multi_seed": true,
     "permanent_death": true,
     "id_retention_after_death": true
+  },
+  "required_systems": {
+    "cultivation": ["regional_interpretations", "breakthrough_costs", "capability_bands"],
+    "techniques": ["knowledge_rights", "tacit_knowledge", "lineage_graph", "error_and_loss"],
+    "society": ["faction_hierarchy", "joinability", "internal_interests", "succession"],
+    "economy": ["production", "consumption", "transport", "scarcity", "credit", "causal_chains"],
+    "encounters": ["quiet_outcomes", "missable_opportunities", "npc_access", "fortune_debt"],
+    "history": ["generations", "institutional_change", "historical_uncertainty", "legacy"]
   }
 }
