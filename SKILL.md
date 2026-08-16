@@ -19,6 +19,9 @@ Read these references only when needed:
 - `references/character-ecology.md` — populations, detail tiers, relationships, individuality, dark cultivation societies.
 - `references/context-and-sillytavern.md` — lorebook budgets, retrieval, knowledge firewall, card and bridge packaging.
 - `references/acceptance-tests.md` — deterministic, migration, context, uniqueness, and long-term gates.
+- `references/cultivation-anti-patterns-and-donts.md` — hard DON’Ts for world scale, sect generation, cultivation progression, opportunities, NPC ecology, player bookmarking/promotion, plot, governance, and release tests. **Read this whenever expanding the world beyond an existing region, generating sects, promoting generated NPCs, adding opportunities, or changing long-term character ecology.**
+
+Generic anti-patterns in `$build-persistent-sandbox/references/anti-patterns-and-donts.md` also apply.
 
 ## Execute the build
 
@@ -42,6 +45,8 @@ Define, at minimum:
 
 Prefer mechanisms with costs, preconditions, decay, exposure, and counterplay over scalar luck.
 
+For large worlds, distinguish the **stable macro skeleton** from **latent regional/organization seeds**. Do not pre-author hundreds of empty sects, but also do not improvise unconstrained geography when the player crosses the current region boundary. Materialize new regions, sects, routes, and recurring actors through a validated seed-to-canon pipeline.
+
 ### 3. Build dense world, sparse context
 
 Separate four layers:
@@ -57,6 +62,8 @@ Use the retrieval chain:
 
 Default active cast: 4–10. Meetings: 10–16. Hard maximum: 20. Do not place all formal NPC biographies in Always-On lore.
 
+Apply both generic and cultivation-specific anti-pattern checks to World Info keys. Reject common-word/single-character triggers, generic titles used as actor keys, mega-entries, trigger avalanches, far-field accidental activation, and static-lore-as-current-state assumptions.
+
 ### 4. Design population ecology
 
 Define an exact net-new population target and exact distributions for social role, cultivation band, gender, species, age, and detail tier. Use A/B/C detail tiers rather than equal biographies.
@@ -67,6 +74,8 @@ Create social clusters with sparse bridges. A famous person may remain offscreen
 
 When building demonic or heterodox societies, supply institutional reasons they survive: contracts, registration, quotas, hierarchy, kinship, audit, compensation, shared infrastructure, or credible retaliation. Prefer predictable danger over random madness.
 
+Allow low-detail generated actors to be **promoted** when history makes them important. Keep four concepts separate: `world_importance`, `simulation_importance`, `narrative_importance`, and `player_bookmark`. A player bookmark may preserve and deepen an actor, but must not automatically increase affection, talent, cultivation, luck, fame, office, plot armor, or connection to world mysteries.
+
 ### 5. Implement state and history
 
 Use layered ticks unless the project defines another cadence:
@@ -76,6 +85,12 @@ Use layered ticks unless the project defines another cadence:
 - ten-year: faction, economy, succession, resources, historical summaries.
 
 Offscreen simulation is coarse but real. Death is permanent, while IDs, relationships, disciples, descendants, debts, techniques, offices, and legacies persist. NPCs may found organizations, create methods, change law, fail, retire, or vanish from fame.
+
+When a latent region, sect, place, or actor first becomes concrete, use:
+
+`macro constraints → seed → relevance trigger → deterministic materialization → collision/authority validation → stable ID commit → sparse projection`
+
+Once materialized, it is canon and evolves independently.
 
 ### 6. Package for SillyTavern
 
@@ -97,6 +112,8 @@ Required evidence:
 - deterministic replay and save/reload equivalence;
 - deaths, breakthroughs, failures, relationships, fame, fade, succession, and sparse high tiers across seeds;
 - card JSON/PNG equivalence, manifest honesty, SHA-256 integrity, and ZIP test.
+
+Also run the negative/world-expansion scenarios in `references/cultivation-anti-patterns-and-donts.md`, including immediate departure from the opening region, latent sect materialization and revisit, generated-sect collision handling, ordinary-NPC bookmarking/promotion, quiet travel without jackpot delivery, and distant-region differentiation.
 
 ### 8. Report honestly
 
