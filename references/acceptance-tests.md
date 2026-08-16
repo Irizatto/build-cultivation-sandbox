@@ -7,6 +7,7 @@
 - Old IDs remain unchanged unless a declared migration updates them.
 - Exact net-new counts and distributions match the contract.
 - Composite character fingerprints do not duplicate canon.
+- Cultivation content passes the domain profile and contains no unrelated-domain vocabulary unless crossover is explicit.
 
 ## Context behavior
 
@@ -15,6 +16,8 @@ Test an ordinary local scene, entering a faction region, returning and unloading
 ## Simulation
 
 Use multiple deterministic seeds at 50, 100, and 300 years. Record deaths, breakthroughs, failed paths, marriage, discipleship, office, succession, faction change, techniques, fame, fade, and high-tier counts. Require matrix diversity, not identical outcomes in every seed. Reject universal success, universal survival, plot armor, and high-tier inflation.
+
+Test quiet life, missable opportunities, NPC access to opportunities, fortune debt, closed-retreat world deltas, stable geography, faction joinability, and creation of a new technique lineage from ordinary or incomplete sources.
 
 ## Packaging
 
