@@ -19,6 +19,7 @@ Read these references only when needed:
 - `references/character-ecology.md` — populations, detail tiers, relationships, individuality, dark cultivation societies.
 - `references/context-and-sillytavern.md` — lorebook budgets, retrieval, knowledge firewall, card and bridge packaging.
 - `references/acceptance-tests.md` — deterministic, migration, context, uniqueness, and long-term gates.
+- `references/persistent-ecology-and-retrieval.md` — one runtime owner, replayable history, guarded lore retrieval, quiet-world cadence, and memory callbacks.
 
 ## Execute the build
 
@@ -94,7 +95,8 @@ Required evidence:
 - duplicate name and composite-role checks;
 - ordinary-location sparse context, faction-region retrieval, return/unload, meeting, hard cap;
 - public packets contain no story secrets;
-- deterministic replay and save/reload equivalence;
+- guarded retrieval positive/negative cases, duplicate suppression, and token-budget checks;
+- deterministic replay from frozen initial state and save/reload equivalence;
 - deaths, breakthroughs, failures, relationships, fame, fade, succession, and sparse high tiers across seeds;
 - card JSON/PNG equivalence, manifest honesty, SHA-256 integrity, and ZIP test.
 
