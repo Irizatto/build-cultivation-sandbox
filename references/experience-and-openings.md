@@ -133,7 +133,7 @@ If the deployment supports a scoped outgoing-prompt transformation (for example 
 </天机>
 ```
 
-The exact syntax is project-specific. The required behavior is not:
+The exact syntax is project-specific. The required behavior is:
 
 - stored/displayed chat: Tianji remains visible to the user;
 - next outgoing model prompt: the quarantined block is absent;
